@@ -15,7 +15,7 @@
     button { color: inherit; cursor: pointer; }
     button, a { touch-action: manipulation; }
     :focus-visible { outline: 2px solid #9dccff; outline-offset: 3px; }
-    .sr-only, .post-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .sr-only, .post-label, .carousel[data-numbered] .carousel-position { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .post-label > span:last-child { display: none; }
     .icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -95,6 +95,40 @@
     .close { display: grid; place-items: center; min-width: 42px; min-height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--fg); font-size: 1.5rem; }
     dialog h2 { margin: 0 0 10px; font-size: 1.25rem; }
     dialog p { margin: 0; }
+    #story-viewer { width: min(408px, calc(100vw - 16px)); height: min(720px, calc(100dvh - 16px)); max-height: calc(100dvh - 16px); padding: 0; border: 0; overflow: hidden; background: #14171b; }
+    #story-viewer[open] { display: flex; flex-direction: column; }
+    #story-viewer::backdrop { background: rgb(0 0 0 / .87); }
+    #story-progress { display: flex; gap: 4px; padding: 10px 12px 0; }
+    #story-progress span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: #50545b; }
+    #story-progress .complete { background: #fff; }
+    #story-progress .current { background: #69717f; }
+    #story-progress .current::after { content: ""; display: block; height: 100%; background: white; transform-origin: left; transform: scaleX(var(--video-progress, 0)); }
+    @media (prefers-reduced-motion: no-preference) {
+      #story-viewer:not(:has(#story-content video)) #story-progress .current::after { animation: story-fill var(--story-duration) linear forwards; }
+      #story-viewer[data-paused="true"]:not(:has(#story-content video)) #story-progress .current::after { animation-play-state: paused; }
+    }
+    @keyframes story-fill { to { transform: scaleX(1); } }
+    .story-header, .story-nav { display: flex; align-items: center; gap: 6px; padding: 4px 10px; flex: none; }
+    .story-header { min-height: 58px; }
+    .story-account { flex: 1; min-width: 0; }
+    .story-account strong { font-size: .86rem; }
+    #story-name { margin: 2px 0 0; color: #c3c7cd; font-size: .8rem; font-weight: 500; overflow-wrap: anywhere; }
+    .story-control { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: white; }
+    .story-control:hover:enabled { background: #30343b; }
+    .story-control:disabled { opacity: .28; }
+    .story-control .icon { width: 21px; height: 21px; }
+    #story-pause[aria-pressed="false"] .play-icon, #story-pause[aria-pressed="true"] .pause-icon { display: none; }
+    #story-content { flex: 1; min-height: 0; overflow: auto; background: #10131a; }
+    .story-slide { min-height: 100%; }
+    .story-poster, .story-post { height: 100%; display: grid; place-items: center; }
+    .story-poster img, .story-post > img, .story-post > video { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .story-post > .art { min-height: 100%; padding: 28px; }
+    .story-post .words { font-size: clamp(2rem, 8vw, 3rem); }
+    .story-copy { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(20px, 6vw, 36px); }
+    .story-copy h3 { margin: 0; max-width: 15ch; font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; }
+    .story-copy p { padding-top: 14px; border-top: 1px solid currentColor; font-size: 1.05rem; line-height: 1.45; }
+    .story-nav { justify-content: space-between; padding-inline: 12px; }
+    #story-position { color: #dcdee1; font-size: .84rem; font-variant-numeric: tabular-nums; }
     .profile-form label { display: block; margin: 12px 0; font-weight: 600; }
     .profile-form input, .profile-form select, .profile-form textarea { width: 100%; margin-top: 4px; padding: 9px; border: 1px solid #565a62; border-radius: 6px; background: var(--bg); color: var(--fg); }
     .profile-form textarea { resize: vertical; }
@@ -128,6 +162,8 @@
     .carousel-badge::before { right: 0; top: 0; }
     .carousel-badge::after { left: 0; bottom: 0; background: white; }
     .post .carousel img { object-fit: cover; }
+    .post .square-carousel { background: #092e97; }
+    .post .square-carousel img { object-fit: contain; }
     .post .video-cover img { object-fit: cover; object-position: 50% 30%; }
     .video-duration { position: absolute; top: 9px; right: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 6px; background: #111c; color: white; font-size: .78rem; font-variant-numeric: tabular-nums; }
     .video-duration::before { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-left: 7px solid currentColor; }
@@ -189,7 +225,7 @@
     #comment-input { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: var(--fg); font-size: .94rem; }
     #comment-submit { min-height: 40px; padding: 5px; border: 0; background: transparent; color: var(--post-blue); font-weight: 650; }
     #comment-submit:disabled { color: var(--muted); cursor: default; }
-    body:has(#post-dialog[open]) { overflow: hidden; }
+    body:has(#post-dialog[open], #story-viewer[open]) { overflow: hidden; }
 
     @media (max-width: 740px), (max-height: 450px) {
       #post-dialog { width: min(580px, calc(100vw - 12px)); max-height: calc(100dvh - 12px); overflow-y: auto; overscroll-behavior: contain; }
@@ -197,7 +233,7 @@
       .post-panel { display: contents; }
       .post-bar { order: -2; position: sticky; top: 0; z-index: 5; min-height: 52px; }
       .dialog-media { order: -1; flex: none; width: 100%; aspect-ratio: 1; }
-      .dialog-media:has(.carousel, .portrait) { aspect-ratio: 4/5; }
+      .dialog-media:has(.carousel:not(.square-carousel), .portrait) { aspect-ratio: 4/5; }
       .dialog-media:has(video) { aspect-ratio: 6/11; max-height: 72dvh; }
       .post-thread { flex: none; overflow: visible; }
       .post-insights { min-height: 48px; }
@@ -275,7 +311,7 @@
           <div class="account-heading"><h1 id="profile-title">prototipocertus</h1><button class="settings" type="button" id="profile-settings" aria-label="Opciones del perfil" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#settings-icon"/></svg></button></div>
           <p id="display-name" class="display-name">Prototipo Certus</p>
           <ul class="stats" aria-label="Estadísticas del perfil">
-            <li><strong id="post-count">10</strong> publicaciones</li>
+            <li><strong id="post-count">11</strong> publicaciones</li>
             <li title="8 millones de seguidores en la simulación"><strong><span aria-hidden="true">8 M</span><span class="sr-only">8 millones de</span></strong> seguidores</li>
             <li title="Cantidad de seguidos no disponible"><strong>—</strong> seguidos</li>
           </ul>
@@ -291,9 +327,9 @@
 
     <nav class="shortcuts" aria-label="Destacados">
       <button type="button" id="new-highlight" class="highlight new" aria-haspopup="dialog"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#plus-icon"/></svg></span>Nueva</button>
-      <a class="highlight" href="index.html#carreras"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg></span>Carreras</a>
-      <a class="highlight" href="index.html#contacto"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#chat-icon"/></svg></span>Orientación</a>
-      <a class="highlight" href="index.html#costos"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#cost-icon"/></svg></span>Inversión</a>
+      <button type="button" class="highlight" data-story="carreras" aria-haspopup="dialog" aria-controls="story-viewer"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg></span>Carreras</button>
+      <button type="button" class="highlight" data-story="orientacion" aria-haspopup="dialog" aria-controls="story-viewer"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#chat-icon"/></svg></span>Orientación</button>
+      <button type="button" class="highlight" data-story="inversion" aria-haspopup="dialog" aria-controls="story-viewer"><span class="highlight-cover"><svg class="icon" aria-hidden="true"><use href="#cost-icon"/></svg></span>Inversión</button>
     </nav>
 
     <section id="publicaciones" class="feed" aria-labelledby="feed-title">
@@ -328,6 +364,18 @@
               <a href="vide_joven_audio.mp4">Abrir el video</a>
             </video>
           </template>
+        </button>
+        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="no-elijas-a-ciegas" aria-describedby="no-elijas-descripcion" data-base-likes="327418" data-caption="¿Te imaginas creando una campaña o probando una aplicación? Comienza por las actividades que disfrutas. Luego compara qué aprenderías en cada carrera y cómo encajan los horarios y los costos en tu rutina.&#10;&#10;Desliza para ver los cinco pasos y anota qué te gustaría preguntarle a un asesor.">
+          <span class="media carousel square-carousel" data-numbered>
+            <img src="img/no-elijas-a-ciegas-1.png" width="1254" height="1254" alt="No elijas a ciegas. Empieza por las actividades que te gustaría realizar." draggable="false">
+            <img src="img/no-elijas-a-ciegas-2.png" width="1254" height="1254" alt="¿Crear campañas o programar? En Marketing se analizan públicos y campañas. En Software se construyen y prueban aplicaciones." loading="lazy" draggable="false" hidden>
+            <img src="img/no-elijas-a-ciegas-3.png" width="1254" height="1254" alt="Revisa qué aprenderás. Consulta la malla oficial y compara cursos, proyectos y perfiles de egreso." loading="lazy" draggable="false" hidden>
+            <img src="img/no-elijas-a-ciegas-4.png" width="1254" height="1254" alt="Haz que encaje en tu vida. Confirma turnos, modalidad, matrícula, cuotas, materiales y conectividad." loading="lazy" draggable="false" hidden>
+            <img src="img/no-elijas-a-ciegas-5.png" width="1254" height="1254" alt="Compara antes de decidir. Explora tus opciones y lleva tus dudas a un asesor. Solicita orientación." loading="lazy" draggable="false" hidden>
+          </span>
+          <span class="carousel-badge" aria-hidden="true"></span>
+          <span class="post-label" id="no-elijas-a-ciegas">No elijas a ciegas</span>
+          <span class="sr-only" id="no-elijas-descripcion">Carrusel de cinco imágenes</span>
         </button>
         <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="explora" data-base-likes="176392" data-caption="Compara las carreras que te interesan. Revisa su modalidad, horarios y costos, y pide orientación para resolver tus dudas.&#10;&#10;Puedes pedir orientación sobre hasta tres carreras. ¿Qué trabajos te gustaría conocer mejor? Revisa las salidas laborales de cada opción y anota las que llaman tu atención.">
           <span class="media portrait">
@@ -395,6 +443,58 @@
     <p id="storage-status" role="status" hidden></p>
     <footer class="bottom">Prototipo académico de Certus</footer>
   </main>
+
+  <template id="story-carreras">
+    <article class="story-slide story-poster"><img src="img/imagen_carrucel_2.jpeg" alt="Compara los cursos de Programación, Marketing y Administración para elegir tu carrera."></article>
+    <article class="story-slide story-copy sky">
+      <h3>¿Qué te gustaría crear?</h3>
+      <p>En Marketing puedes diseñar una campaña para llegar a un público. En Programación puedes construir una aplicación que resuelva un problema.</p>
+    </article>
+    <article class="story-slide story-copy royal">
+      <h3>¿Te gusta organizar?</h3>
+      <p>En Administración de Empresas puedes coordinar el trabajo de un equipo. En Negocios Internacionales puedes planificar cómo llevar un producto a otro país.</p>
+    </article>
+  </template>
+  <template id="story-orientacion">
+    <article class="story-slide story-poster"><img src="img/imagen_carrucel_3.jpeg" alt="¿No sabes qué carrera elegir? Empieza por reconocer qué te gusta hacer."></article>
+    <article class="story-slide story-poster"><img src="img/imagen_carrucel_4.jpeg" alt="El Orientador Certus te invita a elegir las actividades que más disfrutas, como crear soluciones digitales, diseñar campañas u organizar información."></article>
+    <article class="story-slide story-copy lilac">
+      <h3>Prepara tu consulta</h3>
+      <p>Elige hasta tres carreras que te interesen. Para compararlas, pregunta qué proyectos harías en cada una y qué turnos podrías combinar con tu rutina.</p>
+    </article>
+  </template>
+  <template id="story-inversion">
+    <article class="story-slide story-copy gold">
+      <h3>¿Cuánto necesito para empezar?</h3>
+      <p>Pregunta cuánto cuestan la matrícula y la primera cuota. Anota cuánto pagarías en total y cuándo vence cada pago.</p>
+    </article>
+    <article class="story-slide story-copy sky">
+      <h3>Arma tu presupuesto mensual</h3>
+      <p>A la cuota de estudios súmale los materiales que usarás. Si estudiarás en línea, incluye internet. Si irás a una sede, calcula tus pasajes.</p>
+    </article>
+    <article class="story-slide story-copy royal">
+      <h3>Compara el ciclo completo</h3>
+      <p>Confirma cuántas cuotas tiene cada opción y qué cubre la matrícula. Con esos datos podrás comparar el costo total de las carreras que te interesan.</p>
+    </article>
+  </template>
+  <dialog id="story-viewer" aria-labelledby="story-name">
+    <div id="story-progress" aria-hidden="true"></div>
+    <header class="story-header">
+      <span class="post-avatar" aria-hidden="true"><b>CERTUS</b></span>
+      <div class="story-account"><strong>prototipocertus</strong><h2 id="story-name"></h2></div>
+      <button type="button" id="story-pause" class="story-control" aria-label="Pausar historia" aria-pressed="false">
+        <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+        <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <form method="dialog"><button id="story-close" class="story-control" aria-label="Cerrar historia"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button></form>
+    </header>
+    <div id="story-content"></div>
+    <footer class="story-nav">
+      <button type="button" id="story-prev" class="story-control" aria-label="Historia anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span id="story-position" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="story-next" class="story-control" aria-label="Historia siguiente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </footer>
+  </dialog>
 
   <template id="highlight-template">
     <button type="button" class="highlight" aria-haspopup="dialog">
@@ -795,6 +895,150 @@
       editor.close();
     });
 
+    const storyViewer = document.querySelector('#story-viewer');
+    const storyContent = document.querySelector('#story-content');
+    const storyProgress = document.querySelector('#story-progress');
+    const storyPrev = document.querySelector('#story-prev');
+    const storyNext = document.querySelector('#story-next');
+    const storyPause = document.querySelector('#story-pause');
+    const storyDuration = 7000;
+    storyViewer.style.setProperty('--story-duration', storyDuration + 'ms');
+    let storySlides = [];
+    let storyIndex = 0;
+    let storyTimer;
+    let storyDeadline;
+    let storyRemaining;
+    let storyPaused;
+
+    function markStoryPaused(paused) {
+      storyPaused = paused;
+      storyViewer.dataset.paused = String(paused);
+      storyPause.setAttribute('aria-pressed', String(paused));
+      storyPause.setAttribute('aria-label', paused ? 'Reanudar historia' : 'Pausar historia');
+    }
+
+    function removeStorySlide() {
+      clearTimeout(storyTimer);
+      const video = storyContent.querySelector('video');
+      storyContent.replaceChildren();
+      video?.pause();
+    }
+
+    function advanceStory() {
+      if (!storyViewer.open) return;
+      if (storyIndex + 1 === storySlides.length) storyViewer.close();
+      else showStorySlide(storyIndex + 1);
+    }
+
+    function startStoryClock() {
+      storyDeadline = performance.now() + storyRemaining;
+      storyTimer = setTimeout(advanceStory, storyRemaining);
+    }
+
+    function playStoryVideo(video) {
+      video.play().catch(() => {
+        if (storyContent.contains(video) && video.paused) markStoryPaused(true);
+      });
+    }
+
+    function showStorySlide(index) {
+      removeStorySlide();
+      storyIndex = index;
+      storyRemaining = storyDuration;
+      const slide = storySlides[index].cloneNode(true);
+      storyContent.append(slide);
+      document.querySelector('#story-position').textContent = (index + 1) + '/' + storySlides.length;
+      [...storyProgress.children].forEach((segment, i) => {
+        segment.classList.toggle('complete', i < index);
+        segment.classList.toggle('current', i === index);
+      });
+      if (index === 0 && document.activeElement === storyPrev) storyNext.focus({preventScroll: true});
+      storyPrev.disabled = index === 0;
+      storyNext.setAttribute('aria-label', index === storySlides.length - 1 ? 'Finalizar historia' : 'Siguiente historia');
+
+      const video = slide.querySelector('video');
+      if (video) {
+        const segment = storyProgress.children[index];
+        function syncPlayback() {
+          if (storyContent.contains(video)) markStoryPaused(video.paused);
+        }
+        video.addEventListener('play', syncPlayback);
+        video.addEventListener('pause', syncPlayback);
+        video.addEventListener('timeupdate', () => {
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            segment.style.setProperty('--video-progress', video.currentTime / video.duration);
+          }
+        });
+        video.addEventListener('ended', () => {
+          if (storyContent.contains(video)) advanceStory();
+        });
+        if (!storyPaused) playStoryVideo(video);
+      } else if (!storyPaused) {
+        startStoryClock();
+      }
+    }
+
+    function openStory(name, slides) {
+      storySlides = [...slides];
+      document.querySelector('#story-name').textContent = name;
+      storyProgress.replaceChildren(...storySlides.map(() => document.createElement('span')));
+      markStoryPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      storyViewer.showModal();
+      showStorySlide(0);
+    }
+
+    document.querySelectorAll('.shortcuts [data-story]').forEach(button => {
+      button.addEventListener('click', () => {
+        const template = document.getElementById('story-' + button.dataset.story);
+        openStory(button.textContent.trim(), template.content.children);
+      });
+    });
+    storyPrev.addEventListener('click', () => showStorySlide(storyIndex - 1));
+    storyNext.addEventListener('click', advanceStory);
+    storyPause.addEventListener('click', () => {
+      const video = storyContent.querySelector('video');
+      markStoryPaused(!storyPaused);
+      if (video) {
+        if (storyPaused) video.pause();
+        else playStoryVideo(video);
+      } else if (storyPaused) {
+        clearTimeout(storyTimer);
+        storyRemaining = Math.max(0, storyDeadline - performance.now());
+      } else {
+        startStoryClock();
+      }
+    });
+    storyViewer.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('video')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        (event.key === 'ArrowLeft' ? storyPrev : storyNext).click();
+      }
+    });
+    storyViewer.addEventListener('close', () => {
+      if (!storyViewer.open) {
+        removeStorySlide();
+        storySlides = [];
+      }
+    });
+
+    function storySlidesFromPost(post) {
+      const video = post.querySelector('.video-player')?.content.firstElementChild;
+      const photos = post.querySelectorAll('.carousel img');
+      const sources = photos.length ? [...photos] : [video || post.querySelector('.portrait img') || post.querySelector('.media')];
+      return sources.map(source => {
+        const slide = document.createElement('article');
+        slide.className = 'story-slide story-post';
+        const artwork = source.cloneNode(true);
+        artwork.hidden = false;
+        artwork.removeAttribute('aria-hidden');
+        if (artwork.matches('video')) artwork.autoplay = false;
+        if (artwork.matches('img')) artwork.loading = 'eager';
+        slide.append(artwork);
+        return slide;
+      });
+    }
+
     const highlightDialog = document.querySelector('#highlight-dialog');
     const highlightSelect = document.querySelector('#highlight-post');
     const highlightName = document.querySelector('#highlight-name');
@@ -806,7 +1050,7 @@
       const label = cover.querySelector('.highlight-name');
       const storedName = readLocal('highlight.' + id);
       label.textContent = typeof storedName === 'string' ? storedName : '';
-      cover.addEventListener('click', () => post.click());
+      cover.addEventListener('click', () => openStory(label.textContent, storySlidesFromPost(post)));
       document.querySelector('.shortcuts').append(cover);
       highlights.set(id, {post, cover, label});
     }
