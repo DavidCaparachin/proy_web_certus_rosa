@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0d1014">
   <title>prototipocertus · Perfil de Instagram</title>
   <style>
-    :root { color-scheme: dark; --bg: #0d1014; --surface: #25282d; --fg: #f6f7f8; --muted: #a8aaad; --line: #33363b; --link: #b8d7ff; }
+    :root { color-scheme: dark; --bg: #0d1014; --surface: #25282d; --fg: #f6f7f8; --muted: #a8aaad; --line: #33363b; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body { margin: 0; display: grid; grid-template-columns: clamp(165px, 15.6vw, 298px) minmax(0, 1fr); background: var(--bg); color: var(--fg); font: 16px/1.4 Arial, sans-serif; }
@@ -46,8 +46,6 @@
     .bio, .category { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
     .category { color: var(--muted); }
     .bio { white-space: pre-line; }
-    .instagram { display: inline-block; margin-top: 4px; font-size: .86rem; font-weight: 600; color: var(--link); }
-    .instagram:hover { text-decoration: underline; }
     .profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: clamp(20px, 1.6vw, 30px); }
     .action { min-height: 38px; padding: 7px 12px; border: 0; border-radius: 9px; background: var(--surface); color: var(--fg); font-weight: 650; font-size: .92rem; }
     .profile-actions .action { min-height: clamp(40px, 2.85vw, 54px); }
@@ -229,7 +227,7 @@
       .account h1 { font-size: 1.22rem; }
       .display-name { margin-top: 4px; font-size: .9rem; }
       .stats { gap: 2px 9px; font-size: .8rem; margin: 8px 0; }
-      .bio, .category, .instagram { font-size: .81rem; }
+      .bio, .category { font-size: .81rem; }
       .profile-actions { margin-top: 16px; }
       .shortcuts { gap: 17px; margin-block: 19px; }
       .highlight { font-size: .72rem; }
@@ -260,7 +258,7 @@
     <symbol id="cost-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20m-14 5h3"/></symbol>
   </svg>
   <header class="site-nav">
-    <a class="brand" href="https://www.instagram.com/prototipocertus/" target="_blank" rel="noopener" aria-label="Instagram de Prototipo Certus"><svg class="icon" aria-hidden="true"><use href="#ig-icon"/></svg></a>
+    <a class="brand" href="#perfil" aria-label="Ir al perfil simulado de Certus"><svg class="icon" aria-hidden="true"><use href="#ig-icon"/></svg></a>
     <nav aria-label="Navegación principal">
       <a href="index.html"><svg class="icon" aria-hidden="true"><use href="#home-icon"/></svg><span class="nav-text">Inicio</span></a>
       <a href="#publicaciones"><svg class="icon" aria-hidden="true"><use href="#grid-icon"/></svg><span class="nav-text">Publicaciones</span></a>
@@ -283,7 +281,6 @@
           </ul>
           <p class="category">Educación · Prototipo académico</p>
           <p id="bio" class="bio">Orientación para elegir tu carrera.</p>
-          <a class="instagram" href="https://www.instagram.com/prototipocertus/" target="_blank" rel="noopener">Ver en Instagram ↗</a>
         </div>
       </div>
       <div class="profile-actions">
@@ -689,7 +686,7 @@
         media.replaceChildren(artwork);
         caption.textContent = post.dataset.caption;
         dialog.querySelectorAll('details[open]').forEach(details => { details.open = false; });
-        shareText.value = title.textContent + '\n' + document.querySelector('.instagram').href;
+        shareText.value = title.textContent + '\n' + document.querySelector('.brand').href;
         copyShare.textContent = 'Copiar texto';
         commentInput.value = '';
         commentSubmit.disabled = true;
