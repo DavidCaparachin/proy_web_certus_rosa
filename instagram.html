@@ -69,16 +69,13 @@
     .media { display: block; width: 100%; overflow: hidden; }
     .post .media { aspect-ratio: 3/4; }
     .media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    img.media { height: auto; object-fit: contain; }
     .post:has(.banner) { display: flex; flex-direction: column; aspect-ratio: 3/4; background: #edf3ff; }
     .post .banner { aspect-ratio: auto; }
     .post .banner img { height: auto; }
     .post:has(.banner) .post-label { position: static; order: -1; flex: 1; display: flex; align-items: center; width: 100%; height: auto; padding: clamp(10px,1.75vw,30px); clip-path: none; white-space: normal; color: #113179; font-weight: 850; font-size: clamp(1.05rem,2.55vw,2.9rem); line-height: 1.04; letter-spacing: -.04em; }
     .post:hover .media { filter: brightness(.85); }
     .banner { background: #0a2e88; }
-    .art { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: clamp(14px, 1.75vw, 30px); }
-    .art::before { content: ""; position: absolute; z-index: -1; top: -20%; right: -22%; width: 84%; aspect-ratio: 1; border: 2px solid currentColor; border-radius: 50%; opacity: .16; }
-    .topic { font-size: .8rem; font-weight: 700; }
-    .words { max-width: 13ch; font-weight: 850; font-size: clamp(1.15rem,2.55vw,2.9rem); letter-spacing: -.045em; line-height: 1.02; overflow-wrap: anywhere; }
     .gold { color: #14265a; background: #ffda19; }
     .lilac { color: #142e70; background: #e8efff; }
     .royal { color: white; background: #153d98; }
@@ -122,8 +119,6 @@
     .story-slide { min-height: 100%; }
     .story-poster, .story-post { height: 100%; display: grid; place-items: center; }
     .story-poster img, .story-post > img, .story-post > video { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-    .story-post > .art { min-height: 100%; padding: 28px; }
-    .story-post .words { font-size: clamp(2rem, 8vw, 3rem); }
     .story-copy { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(20px, 6vw, 36px); }
     .story-copy h3 { margin: 0; max-width: 15ch; font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; }
     .story-copy p { padding-top: 14px; border-top: 1px solid currentColor; font-size: 1.05rem; line-height: 1.45; }
@@ -154,9 +149,6 @@
     .dialog-media .banner { display: flex; flex-direction: column; background: #edf3ff; }
     .dialog-media .banner::before { content: attr(data-heading); display: flex; flex: 1; align-items: center; padding: clamp(14px, 3vw, 52px); color: #113179; font-size: clamp(1.8rem, 4.7vw, 4.8rem); line-height: 1; letter-spacing: -.045em; font-weight: 850; }
     .dialog-media .banner img { width: 100%; height: auto; max-height: 80%; object-fit: contain; }
-    .dialog-media .art { padding: clamp(20px, 4vw, 64px); }
-    .dialog-media .art .topic { font-size: clamp(.9rem, 1.6vw, 1.6rem); }
-    .dialog-media .art .words { font-size: clamp(2rem, 5.75vw, 6rem); }
     .carousel-badge { position: absolute; top: 10px; right: 10px; width: 23px; height: 23px; pointer-events: none; filter: drop-shadow(0 1px 2px #0009); }
     .carousel-badge::before, .carousel-badge::after { content: ""; position: absolute; width: 15px; height: 15px; border: 2px solid white; border-radius: 4px; }
     .carousel-badge::before { right: 0; top: 0; }
@@ -269,9 +261,6 @@
       .highlight { font-size: .72rem; }
       .highlight-cover { width: 53px; }
       .view-switch button { width: 33.333%; }
-      .art { padding: 9px; }
-      .topic { font-size: .63rem; }
-      .post .words { font-size: clamp(.95rem,3.8vw,1.5rem); }
     }
   </style>
 </head>
@@ -311,7 +300,7 @@
           <div class="account-heading"><h1 id="profile-title">prototipocertus</h1><button class="settings" type="button" id="profile-settings" aria-label="Opciones del perfil" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#settings-icon"/></svg></button></div>
           <p id="display-name" class="display-name">Prototipo Certus</p>
           <ul class="stats" aria-label="Estadísticas del perfil">
-            <li><strong id="post-count">11</strong> publicaciones</li>
+            <li><strong id="post-count">8</strong> publicaciones</li>
             <li title="8 millones de seguidores en la simulación"><strong><span aria-hidden="true">8 M</span><span class="sr-only">8 millones de</span></strong> seguidores</li>
             <li title="Cantidad de seguidos no disponible"><strong>—</strong> seguidos</li>
           </ul>
@@ -384,11 +373,8 @@
           <span class="post-label"><span id="explora">Explora tus opciones</span><span aria-hidden="true">→</span></span>
         </button>
 
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="preguntas" data-base-likes="96815" data-caption="¿Qué actividades disfruto? ¿En qué tipo de trabajo me imagino? ¿Qué horarios y modalidad puedo combinar con mi rutina?&#10;&#10;Usa tus respuestas para elegir qué comparar. Si te gusta investigar por qué alguien elige un producto, revisa Marketing. Si te interesa organizar equipos y mejorar procesos, explora Administración de Empresas.">
-          <span class="media art gold" aria-hidden="true">
-            <span class="topic">Guía de orientación</span>
-            <span class="words">3 preguntas antes de elegir</span>
-          </span>
+        <button class="post gold" type="button" aria-haspopup="dialog" aria-labelledby="preguntas" data-base-likes="96815" data-caption="¿Qué actividades disfruto? ¿En qué tipo de trabajo me imagino? ¿Qué horarios y modalidad puedo combinar con mi rutina?&#10;&#10;Usa tus respuestas para elegir qué comparar. Si te gusta investigar por qué alguien elige un producto, revisa Marketing. Si te interesa organizar equipos y mejorar procesos, explora Administración de Empresas.">
+          <img class="media" src="img/tres-preguntas-orientacion.png" width="1254" height="1254" alt="Guía de orientación de Certus. Tres preguntas antes de elegir: ¿Qué actividades disfruto? ¿En qué tipo de trabajo me imagino? ¿Qué horarios y modalidad puedo combinar con mi rutina?">
           <span class="post-label"><span id="preguntas">Empieza con estas preguntas</span><span aria-hidden="true">→</span></span>
         </button>
 
@@ -399,44 +385,14 @@
           <span class="post-label"><span id="orientador">Conoce el orientador</span><span aria-hidden="true">→</span></span>
         </button>
 
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="marketing" data-base-likes="152763" data-caption="En Marketing puedes aprender a investigar qué necesitan los clientes, planificar campañas y medir sus resultados.&#10;&#10;En el segundo ciclo, la certificación se centra en el análisis de mercado. Más adelante se trabajan las estrategias de productos y servicios y la gestión estratégica de marketing.&#10;&#10;¿Te atrae la parte creativa de una campaña o prefieres analizar cómo responde el público?">
-          <span class="media art lilac" aria-hidden="true">
-            <span class="topic">Carreras</span>
-            <span class="words">¿Qué se estudia en Marketing?</span>
-          </span>
+        <button class="post lilac" type="button" aria-haspopup="dialog" aria-labelledby="marketing" data-base-likes="152763" data-caption="En Marketing puedes aprender a investigar qué necesitan los clientes, planificar campañas y medir sus resultados.&#10;&#10;En el segundo ciclo, la certificación se centra en el análisis de mercado. Más adelante se trabajan las estrategias de productos y servicios y la gestión estratégica de marketing.&#10;&#10;¿Te atrae la parte creativa de una campaña o prefieres analizar cómo responde el público?">
+          <img class="media" src="img/que-se-estudia-en-marketing.png" width="1254" height="1254" alt="¿Qué se estudia en Marketing en Certus? Publicidad y comunicación, estrategias digitales y gestión de marca. Conoce la carrera y solicita orientación.">
           <span class="post-label"><span id="marketing">Explora Marketing</span><span aria-hidden="true">→</span></span>
         </button>
 
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="costos" data-base-likes="84526" data-caption="Cuando consultes por una carrera, pregunta por la matrícula, las pensiones, los materiales y las facilidades de pago.&#10;&#10;Pide el detalle de la pensión mensual y consulta qué materiales y certificaciones corresponden al programa. Un asesor puede confirmar los montos y las condiciones vigentes para la carrera que te interesa.">
-          <span class="media art royal" aria-hidden="true">
-            <span class="topic">Preguntas frecuentes</span>
-            <span class="words">¿Qué costos debo consultar?</span>
-          </span>
+        <button class="post royal" type="button" aria-haspopup="dialog" aria-labelledby="costos" data-base-likes="84526" data-caption="Cuando consultes por una carrera, pregunta por la matrícula, las pensiones, los materiales y las facilidades de pago.&#10;&#10;Pide el detalle de la pensión mensual y consulta qué materiales y certificaciones corresponden al programa. Un asesor puede confirmar los montos y las condiciones vigentes para la carrera que te interesa.">
+          <img class="media portrait" src="img/costos-de-la-carrera.png" width="1083" height="1452" alt="Preguntas frecuentes de Certus. Consulta el costo de la carrera, las modalidades y horarios, las formas de pago y las becas y beneficios. Solicita orientación por WhatsApp.">
           <span class="post-label"><span id="costos">Planifica tu inversión</span><span aria-hidden="true">→</span></span>
-        </button>
-
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="empresas" data-base-likes="118934" data-caption="En Administración de Empresas aprendes a gestionar recursos, procesos y personas con herramientas digitales y metodologías ágiles.&#10;&#10;El recorrido empieza con el análisis de procesos empresariales y continúa con la administración de recursos. Estas habilidades se aplican en operaciones, logística y mejora continua.">
-          <span class="media art sky" aria-hidden="true">
-            <span class="topic">Carreras</span>
-            <span class="words">Gestión de equipos y recursos</span>
-          </span>
-          <span class="post-label"><span id="empresas">Administración de Empresas</span><span aria-hidden="true">→</span></span>
-        </button>
-
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="comercial" data-base-likes="107261" data-caption="En Administración y Gestión Comercial aprendes a diseñar estrategias de ventas y fidelización y a liderar equipos comerciales.&#10;&#10;Las certificaciones recorren desde las estrategias de ventas y fidelización hasta la comercialización de productos, pasando por la gestión de equipos. Entre los campos de trabajo están la coordinación de ventas y la experiencia del cliente.">
-          <span class="media art gold" aria-hidden="true">
-            <span class="topic">Carreras</span>
-            <span class="words">Ventas y fidelización</span>
-          </span>
-          <span class="post-label"><span id="comercial">Administración y Gestión Comercial</span><span aria-hidden="true">→</span></span>
-        </button>
-
-        <button class="post" type="button" aria-haspopup="dialog" aria-labelledby="internacionales" data-base-likes="193879" data-caption="En Administración de Negocios Internacionales aprendes a gestionar comercio exterior, logística y aduanas y a asesorar a empresas que buscan expandirse.&#10;&#10;Una de las primeras certificaciones es Operaciones Logísticas y Aduaneras. Puedes explorar campos como la logística global, el análisis de mercados internacionales y la gestión de riesgos.">
-          <span class="media art lilac" aria-hidden="true">
-            <span class="topic">Carreras</span>
-            <span class="words">Comercio exterior</span>
-          </span>
-          <span class="post-label"><span id="internacionales">Administración de Negocios Internacionales</span><span aria-hidden="true">→</span></span>
         </button>
       </div>
     </section>
